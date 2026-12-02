@@ -1,0 +1,469 @@
+/* =================================
+   MEALMATE - GLOBAL SETTINGS
+================================= */
+
+:root {
+    color-scheme: light;
+
+    --page-bg: #fffaf5;
+    --card-bg: #ffffff;
+    --inner-bg: #fff7ef;
+    --text: #333333;
+    --heading: #292929;
+    --muted: #666666;
+    --border: #eeeeee;
+    --input-bg: #ffffff;
+    --hover-bg: #fff4e9;
+
+    --orange: #f47721;
+    --orange-hover: #d9570b;
+
+    --shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* DARK THEME */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --page-bg: #181818;
+    --card-bg: #252525;
+    --inner-bg: #303030;
+    --text: #e5e5e5;
+    --heading: #ffffff;
+    --muted: #bdbdbd;
+    --border: #414141;
+    --input-bg: #303030;
+    --hover-bg: #353535;
+
+    --shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    background-color: var(--page-bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 30px;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+/* Consistent fonts across pages */
+
+button,
+input,
+textarea,
+select {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3 {
+    color: var(--heading);
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 25px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--orange);
+    font-weight: bold;
+}
+
+a:hover {
+    color: var(--orange-hover);
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    background-color: var(--orange);
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: var(--orange-hover);
+}
+
+/* Preserve orange button text in dark mode */
+
+html[data-theme="dark"] button {
+    color: #ffffff;
+}
+
+
+/* =================================
+   FORMS
+================================= */
+
+form {
+    background-color: var(--card-bg);
+    color: var(--text);
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin: 25px auto;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--text);
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 11px;
+    background-color: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+
+/* =================================
+   TABLES
+================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    color: var(--text);
+    margin-top: 25px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background-color: var(--orange);
+    color: #ffffff;
+    padding: 15px;
+}
+
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+tr:hover {
+    background-color: var(--hover-bg);
+}
+
+
+/* =================================
+   IMAGES
+================================= */
+
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* =================================
+   PAGE CONTAINER
+================================= */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background-color: var(--card-bg);
+    color: var(--text);
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    color: var(--orange);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+
+/* =================================
+   CARDS
+================================= */
+
+.card {
+    background-color: var(--card-bg);
+    color: var(--text);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin: 15px 0;
+}
+
+.card h1,
+.card h2,
+.card h3 {
+    color: var(--heading);
+}
+
+.card p {
+    color: var(--text);
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+
+/* =================================
+   GRID
+================================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+
+/* =================================
+   TOTAL PRICE
+================================= */
+
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--orange);
+    margin-top: 20px;
+}
+
+
+/* =================================
+   ORDER CONFIRMATION PAGE
+================================= */
+
+.success-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: var(--page-bg);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 550px;
+    padding: 45px 35px;
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.success-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: #e4f8e9;
+    color: #20a653;
+    font-size: 55px;
+    line-height: 85px;
+    font-weight: bold;
+}
+
+.success-card h1 {
+    color: var(--heading);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.success-message {
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.delivery-details {
+    background: var(--inner-bg);
+    color: var(--text);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.delivery-details h2 {
+    font-size: 19px;
+    color: var(--heading);
+    margin-bottom: 12px;
+}
+
+.delivery-details p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.delivery-message {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.home-button {
+    display: inline-block;
+    background: var(--orange);
+    color: #ffffff;
+    padding: 13px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-button:hover {
+    background: var(--orange-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    img {
+        width: 65px;
+        height: 60px;
+    }
+
+    .success-card {
+        padding: 30px 20px;
+    }
+
+    .success-card h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* =================================
+   THEME TOGGLE BUTTON
+================================= */
+
+#theme-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 99999;
+
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--text);
+
+    font-size: 16px;
+    cursor: pointer;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+#theme-toggle:hover {
+    transform: scale(1.08);
+}

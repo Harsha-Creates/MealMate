@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+        {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'delivery/style.css' %}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">MealMate 🍔</div>
+        <h3>My Shopping Cart</h3>
+    </div>
+    <h2>Welcome {{ username }}!</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Item Image</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Operation</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in itemList %}
+            <tr>
+                <td>
+                    <img src="{{ item.picture }}" alt="{{ item.name }}">
+                </td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.description }}</td>
+                <td>₹{{ item.price }}</td>
+
+                <td>
+                    <form action="{% url 'delete_from_cart' item.id username %}"
+                          method="POST">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                style="background-color: #e53935;">
+                            Remove
+                        </button>
+
+                    </form>
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="5">Your cart is empty!</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <h2 class="total">Total Price: ₹{{ total_price }}</h2>
+
+    <form action="{% url 'checkout' username %}" method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit">CHECK OUT</button>
+
+    </form>
+
+</div>
+<script src="{% static 'delivery/theme.js' %}"></script>
+</body>
+</html>

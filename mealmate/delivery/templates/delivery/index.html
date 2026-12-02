@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealMate - Home</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/style.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <div class="logo">MealMate 🍔</div>
+
+            <div>
+                <a href="{% url 'open_signin' %}">Sign In</a>
+                &nbsp;&nbsp;
+                <a href="{% url 'open_signup' %}">Sign Up</a>
+            </div>
+
+        </div>
+
+        <div class="card" style="text-align:center; padding:60px 20px;">
+
+            <h1>Welcome to MealMate!</h1>
+
+            <h2>Your Hunger Mate ❤️</h2>
+
+            <p>
+                Discover delicious food from your favourite restaurants.
+                Order your favourite meals and enjoy!
+            </p>
+
+            <br>
+
+            <a href="{% url 'open_signin' %}">
+                <button>Get Started</button>
+            </a>
+
+        </div>
+
+    </div>
+<script src="{% static 'delivery/theme.js' %}"></script>
+</body>
+
+</html>

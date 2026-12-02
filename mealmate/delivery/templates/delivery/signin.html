@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealMate - Sign In</title>
+
+    
+    <link rel="stylesheet" href="{% static 'delivery/style.css' %}">
+
+</head>
+
+<body>
+
+    <h1 style="text-align:center; color:#f47721;">
+        MealMate 🍔
+    </h1>
+
+    <form action="{% url 'signin' %}" method="POST">
+
+        {% csrf_token %}
+
+        <h2 style="text-align:center;">Welcome Back!</h2>
+
+        <p style="text-align:center;">
+            Sign in to continue ordering.
+        </p>
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" style="width:100%;">
+            Sign In
+        </button>
+
+        <p style="text-align:center; margin-top:20px;">
+            New user?
+            <a href="{% url 'open_signup' %}">Create Account</a>
+        </p>
+
+    </form>
+<script src="{% static 'delivery/theme.js' %}"></script>
+</body>
+
+</html>
