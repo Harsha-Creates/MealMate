@@ -26,17 +26,28 @@ def signup(request):
         mobile = request.POST.get('mobile')
         address = request.POST.get('address')
 
-        try:
-            Customer.objects.get(username = username)
+        # Password validation
+        if len(password) < 5:
+            return HttpResponse("Password must contain at least 5 characters!")
+
+        if len(password) > 8:
+            return HttpResponse("Password must not exceed 8 characters!")
+
+        if len(password) == 0:
+            return HttpResponse("Password cannot be empty!")
+
+        # Duplicate username check
+        if Customer.objects.filter(username=username).exists():
             return HttpResponse("Duplicate username!")
-        except:
-            Customer.objects.create(
-                username = username,
-                password = password,
-                email = email,
-                mobile = mobile,
-                address = address,
-            )
+
+        Customer.objects.create(
+            username=username,
+            password=password,
+            email=email,
+            mobile=mobile,
+            address=address,
+        )
+
     return render(request, 'delivery/signin.html')
 
 
