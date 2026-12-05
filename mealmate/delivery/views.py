@@ -65,17 +65,23 @@ def add_restaurant(request):
         picture = request.POST.get('picture')
         cuisine = request.POST.get('cuisine')
         rating = request.POST.get('rating')
-        
+
         try:
-            Restaurant.objects.get(name = name)
+            Restaurant.objects.get(name=name)
             return HttpResponse("Duplicate restaurant!")
-        except:
-            Restaurant.objects.create(
-                name = name,
-                picture = picture,
-                cuisine = cuisine,
-                rating = rating,
-            )
+
+        except Restaurant.DoesNotExist:
+            restaurant_data = {
+                'name': name,
+                'cuisine': cuisine,
+                'rating': rating,
+            }
+
+            if picture and picture.strip():
+                restaurant_data['picture'] = picture
+
+            Restaurant.objects.create(**restaurant_data)
+
     return render(request, 'delivery/admin_home.html')
 
 def open_show_restaurant(request):
@@ -95,7 +101,8 @@ def update_restaurant(request, restaurant_id):
         rating = request.POST.get('rating')
         
         restaurant.name = name
-        restaurant.picture = picture
+        if picture and picture.strip():
+            restaurant.picture = picture
         restaurant.cuisine = cuisine
         restaurant.rating = rating
 
